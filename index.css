@@ -543,7 +543,7 @@ footer{
   }
   .experience-item { grid-template-columns: 1fr; gap: 10px; }
 
-  /* iPhone doesn't handle fixed backgrounds well */
+  /* Phone doesn't handle fixed backgrounds well */
   .skills { background-attachment: scroll; }
 
   .intro-inner { flex-wrap: nowrap; white-space: nowrap; }
