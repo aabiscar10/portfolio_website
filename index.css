@@ -27,6 +27,7 @@ body {
 }
 
 header {
+  z-index: 10;
   position: sticky;
   top: 0;
   background: var(--background);
@@ -62,7 +63,7 @@ a {
 .nav-links a {
   color: #555;
   font-size: 14px;
-  transform: 0.3s;
+  transition: 0.3s;
 }
 
 .nav-links a:hover {
@@ -73,7 +74,7 @@ a {
 .nav-contact {
   border: 1px solid var(--dark);
   padding: 9px 20px;
-  font-size: 15fpx;
+  font-size: 15px;
   transition: 0.3s;
 }
 
@@ -232,6 +233,7 @@ a {
 }
 
 .section{
+  scroll-margin-top: 110px;
   padding: 100px 0px;
 }
 
@@ -375,7 +377,7 @@ a {
 .project-content{
   padding: 20px;
 }
-project-content h3{
+.project-content h3{
   font-size: 20px;
   margin-bottom: 10px;
 }
@@ -420,7 +422,7 @@ project-content h3{
 }
 .education-item{
   display: grid;
-  grid-template-columns: 100px 1fr;
+  grid-template-columns: 1px 1fr;
   gap: 40px;
   padding: 30px 0;
   border-top: 1px solid var(--border);
@@ -451,7 +453,7 @@ project-content h3{
     grid-template-columns: 1fr 1fr;
     gap: 86px;
 }
-.cantact-info p{
+.contact-info p{
     color: #c0c0bb;
     margin-bottom: 20px;
     border-bottom: 1px solid #777;
@@ -513,9 +515,37 @@ footer{
 .footer-inner a{
   color: white;
 }
-@media(max-width:600px){
-  body{
-  background-color: greens;
+@media (max-width: 768px) {
+  /* Navbar: logo and button on top, links below */
+  nav { flex-wrap: wrap; padding: 14px 0; row-gap: 10px; }
+  .nav-links {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 14px;
   }
+  .nav-contact { padding: 6px 14px; font-size: 14px; }
 
+  /* Hero: photo below text */
+  .hero { flex-direction: column; min-height: 0; padding: 40px 0; gap: 35px; }
+  .hero-content { width: 100%; }
+  .hero-image { width: 100%; max-width: 350px; height: auto; aspect-ratio: 7 / 9; }
+
+  /* Spacing and headings */
+  .section { padding: 60px 0; }
+  .about h2, .section-title, .contact .section-title { font-size: 30px; }
+
+  /* One column */
+  .about, .skills-grid, .projects-grid, .contact-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .experience-item { grid-template-columns: 1fr; gap: 10px; }
+
+  /* iPhone doesn't handle fixed backgrounds well */
+  .skills { background-attachment: scroll; }
+
+  .intro-inner { flex-wrap: nowrap; white-space: nowrap; }
+  .footer-inner { flex-direction: column; gap: 8px; text-align: center; }
 }
